@@ -146,11 +146,11 @@
 
         .product-img {
             height: 180px;
-            background-color: #e5e7eb;
+            background-color: #f8fafc;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #9ca3af;
+            font-size: 5rem; /* Размер эмодзи */
         }
 
         .product-info {
@@ -261,11 +261,11 @@
 <header>
     <div class="logo">🚗 AutoResale Pro</div>
     <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Поиск запчасти (напр. Бампер BMW X5)...">
+        <input type="text" id="searchInput" placeholder="Поиск запчасти (напр. Бампер BMW)...">
         <button class="search-btn" onclick="filterProducts()">Найти</button>
     </div>
     <div>
-        <span style="font-weight: bold;">Корзина: <span id="cartCount">0</span></span>
+        <span style="font-weight: bold;">🛒 Корзина: <span id="cartCount">0</span></span>
     </div>
 </header>
 
@@ -273,13 +273,13 @@
 
     <!-- Секция Команды -->
     <div class="team-section">
-        <h2 class="section-title">Наши эксперты</h2>
+        <h2 class="section-title">👥 Наши эксперты</h2>
         <div class="managers-grid">
             <!-- Менеджер 1 -->
             <div class="manager-card" onclick="filterByManager('Алексей')">
                 <img src="https://ui-avatars.com/api/?name=Алексей+И&background=0D8ABC&color=fff" alt="Алексей" class="avatar">
                 <div class="manager-name">Алексей Иванов</div>
-                <div class="manager-role">Специалист по BMW & Audi</div>
+                <div class="manager-role">🇩🇪 Специалист по BMW & Audi</div>
                 <div class="rating">★ 4.9 (120 отзывов)</div>
             </div>
 
@@ -287,7 +287,7 @@
             <div class="manager-card" onclick="filterByManager('Мария')">
                 <img src="https://ui-avatars.com/api/?name=Мария+С&background=E91E63&color=fff" alt="Мария" class="avatar">
                 <div class="manager-name">Мария Смирнова</div>
-                <div class="manager-role">Расходники & Кузовщина (Все марки)</div>
+                <div class="manager-role">🚙 Кузовщина & Расходники</div>
                 <div class="rating">★ 5.0 (98 отзывов)</div>
             </div>
 
@@ -295,14 +295,14 @@
             <div class="manager-card" onclick="filterByManager('Дмитрий')">
                 <img src="https://ui-avatars.com/api/?name=Дмитрий+К&background=4CAF50&color=fff" alt="Дмитрий" class="avatar">
                 <div class="manager-name">Дмитрий Козлов</div>
-                <div class="manager-role">Двигатели & Трансмиссии</div>
+                <div class="manager-role">⚙️ Двигатели & Трансмиссии</div>
                 <div class="rating">★ 4.8 (205 отзывов)</div>
             </div>
         </div>
     </div>
 
     <!-- Секция Товаров -->
-    <h2 class="section-title">Актуальные предложения</h2>
+    <h2 class="section-title">🔥 Актуальные предложения</h2>
     <div class="products-grid" id="productsContainer">
         <!-- Товары будут сгенерированы JS -->
     </div>
@@ -325,15 +325,16 @@
         { id: 3, name: "Дмитрий Козлов", role: "Агрегаты", rating: "4.8", avatar: "https://ui-avatars.com/api/?name=Дмитрий+К&background=4CAF50&color=fff" }
     ];
 
+    // Добавлены эмодзи вместо текста для картинок
     const products = [
-        { id: 101, title: "Бампер передний M-Packet", car: "BMW X5 F15", price: 45000, condition: "used", managerId: 1, img: "Бампер" },
-        { id: 102, title: "Фара LED левая", car: "Audi A6 C7", price: 32000, condition: "used", managerId: 1, img: "Фара" },
-        { id: 103, title: "Комплект тормозных дисков", car: "Universal", price: 12500, condition: "new", managerId: 2, img: "Диски" },
-        { id: 104, title: "Капот оригинал", car: "Toyota Camry v50", price: 28000, condition: "used", managerId: 2, img: "Капот" },
-        { id: 105, title: "Двигатель 2.0 TDI", car: "VW Passat B8", price: 180000, condition: "used", managerId: 3, img: "ДВС" },
-        { id: 106, title: "АКПП 8HP", car: "BMW 5 Series", price: 150000, condition: "used", managerId: 3, img: "КПП" },
-        { id: 107, title: "Зеркало правое", car: "Kia Rio 4", price: 4500, condition: "new", managerId: 2, img: "Зеркало" },
-        { id: 108, title: "Решетка радиатора", car: "Audi Q7", price: 15000, condition: "used", managerId: 1, img: "Решетка" },
+        { id: 101, title: "Бампер передний M-Packet", car: "BMW X5 F15", price: 45000, condition: "used", managerId: 1, emoji: "🚘" },
+        { id: 102, title: "Фара LED левая", car: "Audi A6 C7", price: 32000, condition: "used", managerId: 1, emoji: "💡" },
+        { id: 103, title: "Комплект тормозных дисков", car: "Universal", price: 12500, condition: "new", managerId: 2, emoji: "🛑" },
+        { id: 104, title: "Капот оригинал", car: "Toyota Camry v50", price: 28000, condition: "used", managerId: 2, emoji: "🚗" },
+        { id: 105, title: "Двигатель 2.0 TDI", car: "VW Passat B8", price: 180000, condition: "used", managerId: 3, emoji: "⚙️" },
+        { id: 106, title: "АКПП 8HP", car: "BMW 5 Series", price: 150000, condition: "used", managerId: 3, emoji: "🔧" },
+        { id: 107, title: "Зеркало правое", car: "Kia Rio 4", price: 4500, condition: "new", managerId: 2, emoji: "🪞" },
+        { id: 108, title: "Решетка радиатора", car: "Audi Q7", price: 15000, condition: "used", managerId: 1, emoji: "🕸️" },
     ];
 
     let cart = 0;
@@ -345,11 +346,11 @@
         data.forEach(product => {
             const manager = managers.find(m => m.id === product.managerId);
             const conditionClass = product.condition === 'new' ? 'cond-new' : 'cond-used';
-            const conditionText = product.condition === 'new' ? 'Новое' : 'Б/У';
+            const conditionText = product.condition === 'new' ? '✨ Новое' : '🔨 Б/У';
 
             const html = `
                 <div class="product-card">
-                    <div class="product-img">${product.img}</div>
+                    <div class="product-img">${product.emoji}</div>
                     <div class="product-info">
                         <div class="product-title">${product.title}</div>
                         <div class="product-car">${product.car}</div>
@@ -374,7 +375,7 @@
     function addToCart() {
         cart++;
         document.getElementById('cartCount').innerText = cart;
-        alert("Товар добавлен в корзину! Менеджер свяжется с вами.");
+        alert("✅ Товар добавлен в корзину! Менеджер свяжется с вами.");
     }
 
     function filterProducts() {
@@ -409,9 +410,9 @@
                 <p style="color:#666;">${manager.role}</p>
                 <p style="font-size:1.2rem; color:#f59e0b;">★ ${manager.rating}</p>
                 <hr>
-                <p>Опыт работы: 5 лет</p>
-                <p>Сделок успешно: > 500</p>
-                <button style="background:var(--primary); color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; margin-top:10px;">Написать сообщение</button>
+                <p>📅 Опыт работы: 5 лет</p>
+                <p>✅ Сделок успешно: > 500</p>
+                <button style="background:var(--primary); color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; margin-top:10px;">💬 Написать сообщение</button>
             </div>
         `;
         modal.style.display = 'flex';
